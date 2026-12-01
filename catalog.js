@@ -85,9 +85,9 @@
   }
 
   function renderGrid() {
-    var grid = $('catalogGrid');
-    if (!grid) return;
-    grid.innerHTML = PRODUCTS.map(card).join('');
+    var html = PRODUCTS.map(card).join('');
+    var track = $('catalogGrid'); if (track) track.innerHTML = html;   // carrusel
+    var full = $('catalogFullGrid'); if (full) full.innerHTML = html;  // cuadrícula completa
   }
 
   // Carrusel: desplaza la pista una tarjeta por clic y habilita/oculta las flechas
@@ -113,6 +113,28 @@
     track.addEventListener('scroll', function () { window.requestAnimationFrame(update); }, { passive: true });
     window.addEventListener('resize', update);
     update();
+
+    // Autoavance: se pausa al interactuar o si la pestaña no está visible,
+    // y respeta prefers-reduced-motion.
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduce) {
+      var timer = null;
+      function advance() {
+        var max = track.scrollWidth - track.clientWidth - 1;
+        if (track.scrollLeft >= max) track.scrollTo({ left: 0, behavior: 'smooth' });
+        else track.scrollBy({ left: stepSize(), behavior: 'smooth' });
+      }
+      function play() { if (!timer) timer = window.setInterval(advance, 3500); }
+      function pause() { if (timer) { window.clearInterval(timer); timer = null; } }
+      ['mouseenter', 'focusin', 'touchstart', 'pointerdown'].forEach(function (ev) {
+        track.addEventListener(ev, pause, { passive: true });
+      });
+      ['mouseleave', 'focusout'].forEach(function (ev) { track.addEventListener(ev, play); });
+      prev.addEventListener('click', pause);
+      next.addEventListener('click', pause);
+      document.addEventListener('visibilitychange', function () { if (document.hidden) { pause(); } else { play(); } });
+      play();
+    }
   }
 
   /* ---------- Visor del producto completo (modal accesible) ---------- */
@@ -253,7 +275,9 @@
     renderGrid();
     initCarousel();
 
-    grid.addEventListener('click', function (e) {
+    // Delegación en toda la sección (cubre el carrusel y la cuadrícula completa).
+    var root = document.getElementById('catalogo') || grid;
+    root.addEventListener('click', function (e) {
       if (!e.target.closest) return;
       var view = e.target.closest('.showcase-view');
       if (view) { e.preventDefault(); openModal(byId[view.getAttribute('data-view-id')]); return; }

@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=5" />
+  <link rel="stylesheet" href="style.css?v=6" />
 </head>
 <body>
 
@@ -132,7 +132,11 @@
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
         </button>
       </div>
-      <p class="carousel-hint">Desliza o usa las flechas para ver todos los productos.</p>
+      <p class="carousel-hint">Desliza o usa las flechas; el carrusel avanza solo.</p>
+
+      <!-- Todos los productos (cuadrícula completa debajo del carrusel) -->
+      <h3 class="catalog-all-title">Todos los productos</h3>
+      <div class="showcase-grid" id="catalogFullGrid" aria-label="Todos los productos"></div>
 
       <!-- Sin pedido/pago en línea: el interés se canaliza al formulario de contacto -->
       <div class="catalog-cta">
@@ -331,9 +335,9 @@
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
   </button>
 
-  <script src="main.js?v=5"></script>
+  <script src="main.js?v=6"></script>
   <!-- Catálogo de la tienda 3D (datos) + escaparate en la portada -->
-  <script src="gamecast/products.js?v=5"></script>
-  <script src="catalog.js?v=5"></script>
+  <script src="gamecast/products.js?v=6"></script>
+  <script src="catalog.js?v=6"></script>
 </body>
 </html>

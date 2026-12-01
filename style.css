@@ -2102,7 +2102,20 @@ body.high-contrast .scroll-progress {
   text-align:center;
   font-size:.82rem;
   color:var(--text-muted);
-  margin:.6rem 0 2.4rem;
+  margin:.6rem 0 2.2rem;
+}
+.catalog-all-title{
+  font-family:var(--font);
+  font-size:1.2rem;
+  font-weight:700;
+  color:var(--text-on-dark);
+  margin:0 0 1.2rem;
+}
+.showcase-grid{
+  display:grid;
+  gap:1.5rem;
+  grid-template-columns:repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+  margin:0 0 2.4rem;
 }
 .showcase-card{
   position:relative;
