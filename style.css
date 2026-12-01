@@ -2049,3 +2049,79 @@ body.high-contrast .scroll-progress {
   text-align: center;
   margin-top: 10px;
 }
+
+/* ===== CATALOGO / TIENDA 3D (escaparate en portada) ===== */
+.showcase-grid{
+  display:grid;
+  gap:1.25rem;
+  grid-template-columns:repeat(auto-fill, minmax(230px, 1fr));
+  margin-bottom:2rem;
+}
+.showcase-card{
+  display:flex;
+  flex-direction:column;
+  background:var(--bg-card);
+  border:1px solid var(--border-dark);
+  border-radius:var(--r-lg);
+  overflow:hidden;
+  text-decoration:none;
+  color:var(--text-on-dark);
+  transition:transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+.showcase-card:hover{
+  transform:translateY(-4px);
+  border-color:var(--border-cyan);
+  box-shadow:var(--shadow-card);
+}
+.showcase-media{
+  position:relative;
+  aspect-ratio:1 / 1;
+  background:var(--bg-card-alt);
+}
+.showcase-media img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+.showcase-cat{
+  position:absolute;
+  top:.6rem;
+  left:.6rem;
+  font-family:var(--font);
+  font-size:.72rem;
+  font-weight:600;
+  padding:.2rem .6rem;
+  border-radius:999px;
+  background:rgba(7,9,15,.72);
+  color:var(--cyan);
+  border:1px solid var(--border-cyan);
+}
+.showcase-body{ padding:.9rem 1rem 1.1rem; }
+.showcase-body h3{
+  font-family:var(--font);
+  font-size:1rem;
+  margin:0 0 .15rem;
+  color:var(--text-on-dark);
+}
+.showcase-franchise{
+  font-size:.8rem;
+  color:var(--text-on-dark-muted);
+  margin:0 0 .6rem;
+}
+.showcase-price{
+  font-size:.9rem;
+  color:var(--text-on-dark-muted);
+  margin:0;
+}
+.showcase-price strong{
+  font-family:var(--font);
+  font-size:1.2rem;
+  color:var(--cyan);
+}
+.showcase-cta{ text-align:center; }
+.showcase-note{
+  margin-top:.7rem;
+  font-size:.85rem;
+  color:var(--text-muted);
+}

@@ -320,6 +320,9 @@
     Array.prototype.forEach.call(tabs, function(t){
       t.addEventListener("click", function(){ setView(t.getAttribute("data-view")); });
     });
+
+    // Deep-link desde la portada: abrir directamente la Tienda con #tienda
+    if(location.hash === "#tienda") setView("store");
   }
 
   if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);

@@ -211,7 +211,7 @@
    ============================================= */
 (function () {
   const els = document.querySelectorAll(
-    '.platform-card, .tier-card, .about-card, .transparency-card, .contact-form-wrap'
+    '.showcase-card, .tier-card, .about-card, .contact-form-wrap'
   );
   if (!els.length || !('IntersectionObserver' in window)) return;
 
@@ -263,10 +263,10 @@
       badge:     '🎮 Comunidad Gamer en Español',
       heroLine1: 'El juego no para',
       heroLine2: 'si juegas con nosotros.',
-      heroSub:   'Game Cast Estadio Digital es una comunidad independiente dedicada a videojuegos, deportes electrónicos y cultura gamer. Tu apoyo mantiene el contenido vivo, libre y accesible para todos.',
-      heroCta1: 'Apoyar ahora', heroCta2: 'Contáctanos',
+      heroSub:   'Game Cast Estadio Digital es una comunidad independiente dedicada a videojuegos, deportes electrónicos y cultura gamer. Explora nuestro catálogo de impresión 3D y nuestro recomendador de juegos.',
+      heroCta1: 'Ver catálogo', heroCta2: 'Contáctanos',
       stat1: 'Contenido gratuito', stat2: 'Sin plataformas cerradas', stat3: 'Sin publicidad invasiva',
-      navDonar: 'Donar', navTrans: 'Transparencia', navCont: 'Contacto', navCta: 'Apoya ahora',
+      navDonar: 'Donar', navTrans: 'Transparencia', navCat: 'Catálogo', navCont: 'Contacto', navCta: 'Ver catálogo',
       hamburger: 'Abrir menú',
       about1t: 'Podcast & streams',
       about1d: 'Episodios semanales sobre los últimos lanzamientos, torneos y cultura gamer.',
@@ -295,11 +295,11 @@
       platformBadge:     'Recomendado',
       paypalSoonNote:    '⚙️ Enlace en configuración · disponible pronto',
       contactH:   '¿Tienes preguntas?',
-      contactSub: 'Escríbenos sobre donaciones, patrocinios, colaboraciones o simplemente para saludar.',
+      contactSub: 'Escríbenos sobre productos y pedidos, patrocinios, colaboraciones o simplemente para saludar.',
       formSubtitle: 'Respondemos en menos de 48 horas',
       formName: 'Nombre', formEmail: 'Correo electrónico', formSubj: 'Asunto', formMsg: 'Mensaje',
       formPName: 'Tu nombre', formPEmail: 'tu@correo.com', formPMsg: '¿En qué podemos ayudarte?',
-      selectOpts: ['Selecciona un tema…', 'Pregunta sobre donaciones', 'Patrocinio o colaboración', 'Unirme a la comunidad', 'Otro'],
+      selectOpts: ['Selecciona un tema…', 'Pregunta sobre un producto o pedido', 'Patrocinio o colaboración', 'Unirme a la comunidad', 'Otro'],
       formErrName: 'Por favor escribe tu nombre.',
       formErrEmail: 'Ingresa un correo válido.',
       formErrMsg: 'Escribe un mensaje de al menos 10 caracteres.',
@@ -309,20 +309,20 @@
       succH: '¡Gracias por comunicarte con nosotros!',
       succP: 'Tu mensaje fue enviado correctamente.<br/>Te responderemos pronto. 🎮',
       footerBrand:    'Comunidad gamer independiente. Hecho con ❤️ por jugadores, para jugadores.',
-      footerCols:     ['Donaciones', 'Comunidad', 'Info'],
+      footerCols:     ['Tienda', 'Comunidad', 'Info'],
       footerCopy:     '© 2026 Game Cast Estadio Digital · Contenido libre ·',
       footerTechPre:  'Sitio alojado en',
       footerTechPost: '· Plataformas open source',
-      tts: 'Game Cast Estadio Digital es una comunidad independiente dedicada a videojuegos, deportes electrónicos y cultura gamer en español. Tu apoyo mantiene el contenido vivo, libre y accesible para todos. Puedes donar a través de Ko-fi, sin registro y sin comisión de plataforma, o directamente por PayPal, la forma más directa sin intermediarios. Para contactarnos escríbenos a gamecast punto oficial mx arroba gmail punto com, o únete a nuestro servidor de Discord y canal de Twitch.',
+      tts: 'Game Cast Estadio Digital es una comunidad independiente dedicada a videojuegos, deportes electrónicos y cultura gamer en español. Explora nuestro catálogo de figuras, llaveros y decoración gaming impresos en 3D, y nuestro recomendador de videojuegos. Para contactarnos escríbenos a gamecast punto oficial mx arroba gmail punto com, o únete a nuestro servidor de Discord y canal de Twitch.',
     },
     en: {
       badge:     '🎮 Spanish Gaming Community',
       heroLine1: 'The game never stops',
       heroLine2: 'when you play with us.',
-      heroSub:   'Game Cast Estadio Digital is an independent community dedicated to video games, esports and gaming culture. Your support keeps the content alive, free and accessible for everyone.',
-      heroCta1: 'Support now', heroCta2: 'Contact us',
+      heroSub:   'Game Cast Estadio Digital is an independent community dedicated to video games, esports and gaming culture. Explore our 3D-printing catalog and our game recommender.',
+      heroCta1: 'See catalog', heroCta2: 'Contact us',
       stat1: 'Free content', stat2: 'No closed platforms', stat3: 'No invasive ads',
-      navDonar: 'Donate', navTrans: 'Transparency', navCont: 'Contact', navCta: 'Support now',
+      navDonar: 'Donate', navTrans: 'Transparency', navCat: 'Catalog', navCont: 'Contact', navCta: 'See catalog',
       hamburger: 'Open menu',
       about1t: 'Podcast & streams',
       about1d: 'Weekly episodes about the latest releases, tournaments and gaming culture.',
@@ -351,11 +351,11 @@
       platformBadge:     'Recommended',
       paypalSoonNote:    '⚙️ Link being set up · available soon',
       contactH:   'Got questions?',
-      contactSub: 'Write to us about donations, sponsorships, collaborations or just to say hi.',
+      contactSub: 'Write to us about products and orders, sponsorships, collaborations or just to say hi.',
       formSubtitle: 'We respond within 48 hours',
       formName: 'Name', formEmail: 'Email address', formSubj: 'Subject', formMsg: 'Message',
       formPName: 'Your name', formPEmail: 'you@email.com', formPMsg: 'How can we help you?',
-      selectOpts: ['Select a topic…', 'Question about donations', 'Sponsorship or collaboration', 'Join the community', 'Other'],
+      selectOpts: ['Select a topic…', 'Question about a product or order', 'Sponsorship or collaboration', 'Join the community', 'Other'],
       formErrName: 'Please enter your name.',
       formErrEmail: 'Please enter a valid email.',
       formErrMsg: 'Please write a message of at least 10 characters.',
@@ -365,11 +365,11 @@
       succH: 'Thanks for reaching out!',
       succP: 'Your message was sent successfully.<br/>We\'ll get back to you soon. 🎮',
       footerBrand:    'Independent gaming community. Made with ❤️ by players, for players.',
-      footerCols:     ['Donations', 'Community', 'Info'],
+      footerCols:     ['Store', 'Community', 'Info'],
       footerCopy:     '© 2026 Game Cast Estadio Digital · Free content ·',
       footerTechPre:  'Hosted on',
       footerTechPost: '· Open source platforms',
-      tts: 'Game Cast Estadio Digital is an independent community dedicated to video games, esports and gaming culture. Your support keeps the content alive, free and accessible for everyone. You can donate through Ko-fi, no registration and no platform fee, or directly through PayPal with no intermediaries. To contact us, email gamecast dot oficial mx at gmail dot com, or join our Discord server and Twitch channel.',
+      tts: 'Game Cast Estadio Digital is an independent community dedicated to video games, esports and gaming culture. Explore our catalog of 3D-printed figures, keychains and gaming décor, and our video game recommender. To contact us, email gamecast dot oficial mx at gmail dot com, or join our Discord server and Twitch channel.',
     }
   };
 
@@ -421,6 +421,7 @@
       var h = a.getAttribute('href');
       if (h === '#donar')         txt(a, t.navDonar);
       if (h === '#transparencia') txt(a, t.navTrans);
+      if (h === '#catalogo')      txt(a, t.navCat);
       if (h === '#contacto')      txt(a, t.navCont);
     });
     document.querySelectorAll('.btn-nav, .mobile-nav-cta').forEach(function (el) { txt(el, t.navCta); });
