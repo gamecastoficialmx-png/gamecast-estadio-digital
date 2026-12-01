@@ -88,23 +88,31 @@
     var grid = $('catalogGrid');
     if (!grid) return;
     grid.innerHTML = PRODUCTS.map(card).join('');
-    revealCards(grid);
   }
 
-  // Animación de aparición reutilizando las clases .reveal-ready/.revealed.
-  function revealCards(grid) {
-    var cards = grid.querySelectorAll('.showcase-card');
-    if (!('IntersectionObserver' in window)) return; // visibles por defecto
-    cards.forEach(function (el, i) {
-      el.classList.add('reveal-ready');
-      el.style.transitionDelay = (i % 3) * 90 + 'ms';
-    });
-    var obs = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add('revealed'); obs.unobserve(e.target); }
-      });
-    }, { threshold: 0.1 });
-    cards.forEach(function (el) { obs.observe(el); });
+  // Carrusel: desplaza la pista una tarjeta por clic y habilita/oculta las flechas
+  // según la posición. El scroll nativo (deslizar/teclado) sigue funcionando.
+  function initCarousel() {
+    var track = $('catalogGrid');
+    var prev = $('catPrev'), next = $('catNext');
+    if (!track || !prev || !next) return;
+    function stepSize() {
+      var card = track.querySelector('.showcase-card');
+      if (!card) return track.clientWidth;
+      var cs = getComputedStyle(track);
+      var gap = parseFloat(cs.columnGap || cs.gap) || 0;
+      return card.offsetWidth + gap;
+    }
+    function update() {
+      var max = track.scrollWidth - track.clientWidth - 1;
+      prev.disabled = track.scrollLeft <= 0;
+      next.disabled = track.scrollLeft >= max;
+    }
+    prev.addEventListener('click', function () { track.scrollBy({ left: -stepSize(), behavior: 'smooth' }); });
+    next.addEventListener('click', function () { track.scrollBy({ left: stepSize(), behavior: 'smooth' }); });
+    track.addEventListener('scroll', function () { window.requestAnimationFrame(update); }, { passive: true });
+    window.addEventListener('resize', update);
+    update();
   }
 
   /* ---------- Visor del producto completo (modal accesible) ---------- */
@@ -243,6 +251,7 @@
     var grid = $('catalogGrid');
     if (!grid) return; // esta página no tiene catálogo
     renderGrid();
+    initCarousel();
 
     grid.addEventListener('click', function (e) {
       if (!e.target.closest) return;

@@ -1,124 +1,129 @@
-# 🎮 Game Cast Estadio Digital — Página de Donaciones
+# Game Cast Estadio Digital
 
-Sitio web estático para recibir donaciones y contacto de la comunidad **Game Cast Estadio Digital**.
+Sitio web estático de la comunidad gamer **Game Cast Estadio Digital**. Reúne dos
+experiencias en un mismo despliegue:
 
-## 🚀 Tecnologías
+1. **Portada (raíz del sitio).** Catálogo de productos de impresión 3D (figuras,
+   llaveros y decoración gaming) y un formulario de contacto. No hay pago ni
+   pedido en línea: el interés de cada producto se canaliza al formulario de
+   contacto.
+2. **Recomendador de videojuegos (`/gamecast/`).** Aplicación independiente que,
+   a partir de un cuestionario breve, recomienda videojuegos. Incluye un
+   asistente de IA que se ejecuta por completo en el navegador.
 
-| Función | Herramienta | Licencia |
-|---------|-------------|---------|
-| Donaciones recurrentes | [Liberapay](https://liberapay.com) | Open Source (MIT) |
-| Donación única | [Ko-fi](https://ko-fi.com) | Freemium |
-| Patrocinios / transparencia | [Open Collective](https://opencollective.com) | Open Source |
-| Formulario de contacto | [Formspree](https://formspree.io) | Freemium (1000 envíos/mes gratis) |
-| Hosting | [Netlify](https://netlify.com) | Gratis (plan Starter) |
-| Código fuente | [GitHub](https://github.com) | — |
+Ambas partes comparten la misma identidad visual (paleta, tipografía y
+componentes).
 
----
+## Descripción general
 
-## 🛠️ Configuración paso a paso
+- Sitio 100% estático: HTML, CSS y JavaScript sin framework ni proceso de build.
+- Funciona sin backend propio. El único servicio externo en tiempo de ejecución
+  es el envío del formulario de contacto (Formspree) y la carga de fuentes.
+- Idioma principal: español. La portada incluye un diccionario de interfaz
+  español/inglés.
+- Enfoque en accesibilidad (etiquetas ARIA, foco visible, regiones activas) y en
+  funcionar bien sin conexión.
 
-### 1. Configurar Formspree
+## Estructura del proyecto
 
-1. Crea una cuenta en [formspree.io](https://formspree.io)
-2. Crea un nuevo formulario → copia el **Form ID** (ej: `xyzabcde`)
-3. En `index.html`, reemplaza:
-   ```html
-   action="https://formspree.io/f/XXXXXXXX"
-   ```
-   con tu ID real:
-   ```html
-   action="https://formspree.io/f/xyzabcde"
-   ```
-4. También actualiza la URL de `_next` con tu dominio real:
-   ```html
-   <input type="hidden" name="_next" value="https://TU-SITIO.netlify.app/gracias.html" />
-   ```
+```
+.
+├── index.html              Portada: catálogo 3D + formulario de contacto
+├── style.css               Estilos de la portada (variables de diseño compartidas)
+├── main.js                 Portada: navegación, formulario de contacto, i18n ES/EN, accesibilidad
+├── catalog.js              Carrusel del catálogo: tarjetas, visor de producto y puente al contacto
+├── netlify.toml            Configuración de Netlify (publicación, redirecciones, cabeceras, caché)
+├── logo.png                Imágenes de marca
+├── favicon-32.png
+├── apple-touch-icon.png
+├── Game.jpeg
+├── README.md               Este archivo
+└── gamecast/               Aplicación recomendadora de videojuegos (sitio independiente)
+    ├── index.html          Recomendador: cuestionario, resultados y asistente de IA
+    ├── styles.css          Estilos del recomendador (misma identidad visual que la portada)
+    ├── data.js             Vocabulario, juegos curados y pasos del cuestionario
+    ├── catalog.js          Catálogo extendido de juegos de Steam (conjunto de datos grande)
+    ├── app.js              Estado, puntuación, render, favoritos, compartir y tema claro/oscuro
+    ├── ai.js               Asistente de IA local (WebLLM sobre WebGPU)
+    ├── products.js         Datos del catálogo de impresión 3D
+    ├── privacy.js          Modal de política de privacidad
+    ├── creators.js         Directorio de creadores (sección desactivada)
+    ├── logo.svg            Logotipo del recomendador
+    ├── productos/          Imágenes de los productos del catálogo
+    └── creators/           Avatares de creadores (sección desactivada)
+```
 
-### 2. Configurar Liberapay
+Notas sobre la estructura:
 
-1. Crea una cuenta en [liberapay.com](https://liberapay.com)
-2. Completa tu perfil de la comunidad
-3. Reemplaza todos los enlaces `href="https://liberapay.com/"` con tu URL de perfil:
-   ```
-   https://liberapay.com/GameCastEstadioDigital/
-   ```
+- `gamecast/products.js` es la única fuente de datos del catálogo de impresión
+  3D. Lo consume tanto el recomendador como el escaparate de la portada
+  (`catalog.js` de la raíz lo carga con la ruta `gamecast/products.js`).
+- Existen dos archivos llamados `catalog.js` con propósitos distintos: el de la
+  raíz es el escaparate de la tienda; el de `gamecast/` es el conjunto de datos
+  de juegos de Steam del recomendador. Cada uno se referencia de forma relativa
+  dentro de su propia carpeta, por lo que no hay conflicto.
 
-### 3. Configurar Ko-fi
+## Tecnologías
 
-1. Crea una cuenta en [ko-fi.com](https://ko-fi.com)
-2. Reemplaza los enlaces de Ko-fi con tu perfil:
-   ```
-   https://ko-fi.com/gamecastestadio
-   ```
+| Área                  | Herramienta                                   |
+|-----------------------|-----------------------------------------------|
+| Estructura y lógica   | HTML5, CSS3 y JavaScript (vanilla, sin build) |
+| Tipografía            | Space Grotesk e Inter (Google Fonts)          |
+| Formulario de contacto| Formspree                                     |
+| Asistente de IA       | WebLLM sobre WebGPU (modelo local)            |
+| Hospedaje             | Netlify                                        |
+| Control de versiones  | Git y GitHub                                   |
 
-### 4. Subir a GitHub
+## Desarrollo local
+
+Al ser un sitio estático, basta con servir la carpeta raíz con cualquier
+servidor estático (recomendado para que funcionen las rutas relativas y las
+peticiones `fetch`):
 
 ```bash
-git init
-git add .
-git commit -m "feat: initial donation page"
-git branch -M main
-git remote add origin https://github.com/TU-USUARIO/gamecast-donaciones.git
-git push -u origin main
+# Opción 1: Python
+python -m http.server 8080
+
+# Opción 2: Node (npx)
+npx serve .
 ```
 
-### 5. Conectar a Netlify
+Después, abrir `http://localhost:8080`. La portada está en `/` y el recomendador
+en `/gamecast/`. No se requiere ningún paso de compilación.
 
-1. Ve a [netlify.com](https://netlify.com) → **Add new site** → **Import an existing project**
-2. Conecta tu cuenta de GitHub
-3. Selecciona el repositorio `gamecast-donaciones`
-4. Configuración de build:
-   - **Build command:** *(dejar vacío, es sitio estático)*
-   - **Publish directory:** `.`
-5. Clic en **Deploy site**
-6. (Opcional) Configurar dominio personalizado en **Domain settings**
+## Despliegue
 
----
+- El sitio se despliega en Netlify desde la rama `main`. Cada envío a `main`
+  vuelve a desplegar automáticamente.
+- `netlify.toml` define:
+  - `publish = "."` (se publica el directorio raíz).
+  - Redirección de respaldo `/* -> /index.html` con estado `200`. Los archivos
+    existentes (incluido `/gamecast/`) se sirven directamente; la redirección
+    solo actúa para rutas sin archivo.
+  - Cabeceras de seguridad y una política de caché de un año para `*.css` y
+    `*.js`.
 
-## 📁 Estructura de archivos
+### Caché y versiones de recursos
 
-```
-gamecast/
-├── index.html       ← Página principal
-├── gracias.html     ← Página de confirmación tras contacto
-├── style.css        ← Todos los estilos
-├── main.js          ← Lógica del formulario y animaciones
-├── netlify.toml     ← Configuración de Netlify (headers, redirects)
-└── README.md        ← Este archivo
-```
+Como los archivos `*.css` y `*.js` se sirven con `Cache-Control: immutable`
+durante un año, al actualizar estilos o scripts se añade un parámetro de versión
+a los enlaces en el HTML (por ejemplo `style.css?v=4`). Incrementar ese número
+obliga al navegador a descargar la versión nueva sin necesidad de vaciar la
+caché manualmente.
 
----
+## Formulario de contacto
 
-## ✅ Checklist de lanzamiento
+El formulario de la portada se envía a Formspree mediante `fetch` (POST) al
+endpoint configurado en el atributo `action` del formulario en `index.html`.
+Tras un envío correcto se muestra una pantalla de confirmación dentro de la
+propia página. El botón "Me interesa" de cada producto del catálogo prepara ese
+mismo formulario con el nombre del producto seleccionado.
 
-- [ ] Reemplazar Form ID de Formspree en `index.html`
-- [ ] Actualizar URL `_next` en el formulario
-- [ ] Crear perfil en Liberapay y actualizar enlaces
-- [ ] Crear perfil en Ko-fi y actualizar enlaces
-- [ ] (Opcional) Crear colectivo en Open Collective
-- [ ] Subir a GitHub
-- [ ] Conectar a Netlify
-- [ ] Verificar que el formulario de contacto envía correctamente
-- [ ] Configurar dominio personalizado (si aplica)
+## Convenciones
 
----
-
-## 🆓 Plataformas open source recomendadas
-
-### Liberapay
-- **Licencia:** MIT (código en GitHub)
-- **Comisión:** 0% (solo tarifas Stripe/PayPal)
-- **Donaciones:** Semanales, mensuales o anuales
-- **Ideal para:** Donaciones recurrentes de comunidades
-
-### Open Collective
-- **Licencia:** MIT (código en GitHub)
-- **Comisión:** ~10% (para cubrir costos de la plataforma)
-- **Donaciones:** Únicas o recurrentes, con recibos fiscales
-- **Ideal para:** Transparencia pública y patrocinios corporativos
-
-### Ko-fi
-- **Licencia:** Propietario (pero con integraciones abiertas)
-- **Comisión:** 0% en plan Gold ($12/mes); 5% en plan gratuito
-- **Donaciones:** Únicas principalmente
-- **Ideal para:** Donaciones rápidas sin registro del donante
+- La paleta y la tipografía se centralizan en variables CSS (`:root`). La portada
+  y el recomendador usan la misma identidad visual.
+- No se añaden dependencias externas más allá de las fuentes de Google y, en el
+  recomendador, la descarga bajo demanda del modelo de IA.
+- El contenido y la interfaz están en español; la portada ofrece además
+  traducción de interfaz al inglés.

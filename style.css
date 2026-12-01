@@ -2051,11 +2051,58 @@ body.high-contrast .scroll-progress {
 }
 
 /* ===== CATALOGO / TIENDA 3D (escaparate en portada) ===== */
-.showcase-grid{
-  display:grid;
+/* Carrusel de productos: pista con scroll-snap + flechas */
+.showcase-carousel{ position:relative; }
+.showcase-track{
+  display:flex;
   gap:1.5rem;
-  grid-template-columns:repeat(auto-fill, minmax(min(100%, 250px), 1fr));
-  margin-bottom:2.4rem;
+  overflow-x:auto;
+  scroll-snap-type:x mandatory;
+  scroll-behavior:smooth;
+  padding:14px 2px;          /* espacio para el "lift"/sombra al pasar el cursor */
+  margin:0 -2px;
+  scrollbar-width:none;      /* se navega con las flechas / deslizando */
+}
+.showcase-track::-webkit-scrollbar{ display:none; }
+.showcase-track > .showcase-card{
+  flex:0 0 auto;
+  width:100%;                /* 1 por vista en móvil */
+  scroll-snap-align:start;
+}
+@media (min-width:560px){ .showcase-track > .showcase-card{ width:calc((100% - 1.5rem) / 2); } }  /* 2 por vista */
+@media (min-width:880px){ .showcase-track > .showcase-card{ width:calc((100% - 3rem) / 3); } }    /* 3 por vista */
+@media (prefers-reduced-motion:reduce){ .showcase-track{ scroll-behavior:auto; } }
+
+.carousel-btn{
+  position:absolute;
+  top:46%;
+  transform:translateY(-50%);
+  z-index:4;
+  display:flex; align-items:center; justify-content:center;
+  width:44px; height:44px;
+  border-radius:50%;
+  background:rgba(7,9,15,.82);
+  color:var(--text-on-dark);
+  border:1px solid var(--border-cyan);
+  cursor:pointer;
+  backdrop-filter:blur(4px);
+  -webkit-backdrop-filter:blur(4px);
+  transition:background .18s ease, color .18s ease, opacity .18s ease;
+}
+.carousel-btn:hover{ background:var(--cyan); color:var(--bg-deep); }
+.carousel-btn:focus-visible{ outline:2px solid var(--cyan); outline-offset:2px; }
+.carousel-prev{ left:-6px; }
+.carousel-next{ right:-6px; }
+.carousel-btn[disabled]{ opacity:0; pointer-events:none; }
+@media (min-width:980px){
+  .carousel-prev{ left:-20px; }
+  .carousel-next{ right:-20px; }
+}
+.carousel-hint{
+  text-align:center;
+  font-size:.82rem;
+  color:var(--text-muted);
+  margin:.6rem 0 2.4rem;
 }
 .showcase-card{
   position:relative;
