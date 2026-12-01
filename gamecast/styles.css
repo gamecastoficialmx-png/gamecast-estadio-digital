@@ -1450,3 +1450,136 @@ legend{
   .privacy-head{ padding:.9rem 1rem; }
   .privacy-body{ padding:.9rem 1rem 1.2rem; }
 }
+
+/* =========================================================
+   12) TIENDA (CATÁLOGO + PEDIDOS)
+   Reutiliza tokens, .card/.card-poster/.card-body, .tag,
+   .btn, .select y .toolbar-field del recomendador.
+========================================================= */
+.store-intro{
+  color:var(--text-muted);
+  max-width:64ch;
+  margin:0 0 1.5rem;
+  line-height:1.6;
+}
+.store-intro strong{ color:var(--accent-2); }
+
+.store-toolbar{
+  display:flex;
+  flex-wrap:wrap;
+  gap:.9rem;
+  align-items:flex-end;
+  margin-bottom:1.6rem;
+}
+
+/* ---- Tarjeta de producto (variante de .card) ---- */
+.product-poster{ height:230px; }
+.product-cat-badge{
+  position:absolute;
+  top:.6rem;
+  right:.6rem;
+  font-size:.7rem;
+  font-weight:700;
+  letter-spacing:.02em;
+  padding:.26rem .62rem;
+  border-radius:999px;
+  background:rgba(8,10,20,.55);
+  backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px);
+  border:1px solid rgba(255,255,255,.22);
+  color:#fff;
+}
+.product-foot{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:.75rem;
+  margin-top:auto;
+  padding-top:.5rem;
+}
+.product-price{
+  font-size:1.2rem;
+  font-weight:800;
+  color:var(--accent-2);
+  white-space:nowrap;
+}
+.product-price-note{ font-size:.68rem; font-weight:600; color:var(--text-faint); }
+.product-order-btn{ padding:.5rem 1.15rem; }
+
+/* ---- Formulario de pedido ---- */
+.order-section{
+  margin-top:2.75rem;
+  padding:1.6rem;
+  background:linear-gradient(135deg, rgba(43,49,214,.13), rgba(226,60,207,.07));
+  border:1px solid var(--border-soft);
+  border-radius:var(--radius-lg);
+}
+#orderHeading{
+  font-size:1.25rem;
+  font-weight:800;
+  color:var(--text);
+}
+.order-intro{
+  color:var(--text-muted);
+  font-size:.92rem;
+  margin:.45rem 0 1.4rem;
+  max-width:62ch;
+  line-height:1.55;
+}
+.order-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:1rem 1.1rem;
+}
+/* Los selectores de variante se inyectan dentro de #ord-variants; con
+   display:contents sus .field fluyen como celdas de .order-grid. */
+.order-variants{ display:contents; }
+.field{ display:flex; flex-direction:column; gap:.4rem; }
+.field--full{ grid-column:1 / -1; }
+.field label{ font-size:.82rem; font-weight:700; color:var(--text-muted); }
+.field-opt{ font-weight:500; color:var(--text-faint); }
+
+/* Campo de texto/número/email genérico, a juego con .select */
+.input{
+  width:100%;
+  font-family:inherit;
+  font-size:.92rem;
+  color:var(--text);
+  background:var(--surface-2);
+  border:1px solid var(--border);
+  border-radius:var(--radius-sm);
+  padding:.6rem .8rem;
+  transition:border-color var(--transition),box-shadow var(--transition);
+}
+.input::placeholder{ color:var(--text-muted); }
+.input:hover{ border-color:var(--accent-2); }
+.input:focus-visible{ outline:none; border-color:var(--accent-2); box-shadow:var(--focus-ring); }
+textarea.input{ resize:vertical; min-height:72px; line-height:1.5; }
+
+/* Precio estimado del pedido (varía según tamaño/acabado y cantidad) */
+.order-total-row{
+  display:flex; align-items:baseline; flex-wrap:wrap; gap:.4rem .7rem;
+  margin-top:1.3rem; padding-top:1rem;
+  border-top:1px solid color-mix(in srgb, var(--accent-2) 22%, transparent);
+}
+.order-total-label{ font-weight:700; }
+.order-total{ font-size:1.35rem; font-weight:800; color:var(--accent-2); }
+.order-total-note{ font-size:.72rem; font-weight:600; color:var(--text-faint); }
+
+.order-actions{ margin-top:1.4rem; }
+.order-status{
+  margin-top:1rem;
+  font-size:.9rem;
+  font-weight:600;
+  padding:.75rem .95rem;
+  border-radius:var(--radius-sm);
+  line-height:1.45;
+}
+.order-status.is-ok{ background:rgba(53,208,122,.14); color:var(--success); border:1px solid rgba(53,208,122,.42); }
+.order-status.is-err{ background:rgba(248,113,113,.14); color:var(--danger); border:1px solid rgba(248,113,113,.42); }
+.order-status.is-warn{ background:rgba(251,191,36,.13); color:var(--warning); border:1px solid rgba(251,191,36,.42); }
+
+@media (max-width:560px){
+  .store-toolbar{ flex-direction:column; align-items:stretch; }
+  .order-section{ padding:1.15rem; }
+}
