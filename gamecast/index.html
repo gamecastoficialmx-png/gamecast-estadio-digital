@@ -11,9 +11,12 @@
 </head>
 <body>
 
-<!-- Enlace de regreso al sitio principal de Game Cast Estadio Digital (raíz = donaciones) -->
-<div class="container" style="display:flex;padding-top:1rem">
-  <a href="../" class="btn btn-ghost">← Volver a Game Cast Estadio Digital</a>
+<!-- Enlace de regreso al sitio principal de Game Cast Estadio Digital -->
+<div class="container app-return-bar">
+  <a href="../" class="btn btn-ghost btn-back">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>
+    Game Cast Estadio Digital
+  </a>
 </div>
 
 <header class="app-header">
@@ -41,13 +44,8 @@
   <!-- El asistente IA es ahora un chatbot flotante; su marcado está al final
        del <body> (ver #aiWidget) para posicionarse fijo sobre la página. -->
 
-  <!-- Pestañas: Recomendador (cuestionario + resultados) / Tienda (catálogo + pedidos).
-       La lógica de cambio de vista vive en store.js (setView). La sección
-       "Creadores de contenido" (#creators + creators.js) sigue en el repo pero inerte. -->
-  <nav class="view-tabs" aria-label="Secciones de GameCast">
-    <button type="button" class="view-tab is-active" data-view="recommender" aria-pressed="true"><span aria-hidden="true">🎮</span> Recomendador</button>
-    <button type="button" class="view-tab" data-view="store" aria-pressed="false"><span aria-hidden="true">🛒</span> Tienda</button>
-  </nav>
+  <!-- La tienda se movió a la portada (../#catalogo); esta página es solo el recomendador.
+       La sección "Creadores de contenido" (#creators + creators.js) sigue en el repo pero inerte. -->
 
   <div id="recommenderView">
 
@@ -140,93 +138,7 @@
 
   </div><!-- /#recommenderView -->
 
-  <!-- ================= TIENDA (CATÁLOGO + PEDIDOS) ================= -->
-  <section id="storeView" aria-labelledby="storeHeading" hidden>
-    <h2 id="storeHeading" tabindex="-1">Tienda · Impresión 3D</h2>
-    <p class="store-intro">Figuras, llaveros y decoración gaming impresos en 3D por encargo. Explora el catálogo y haz tu pedido: lo imprimimos y te lo preparamos. <strong>Precios orientativos</strong> — confirmamos el precio final y el envío al contactarte.</p>
-
-    <!-- Barra de herramientas: buscar + filtrar por categoría -->
-    <div class="store-toolbar">
-      <div class="toolbar-field toolbar-field--search">
-        <label for="productSearch">Buscar</label>
-        <div class="search-box">
-          <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="M21 21l-4.3-4.3"></path></svg>
-          <input type="search" id="productSearch" class="search-input" placeholder="Producto, saga o tipo…" autocomplete="off" aria-label="Buscar productos">
-        </div>
-      </div>
-      <div class="toolbar-field">
-        <label for="categoryFilter">Categoría</label>
-        <select id="categoryFilter" class="select">
-          <option value="">Todas</option>
-        </select>
-      </div>
-    </div>
-
-    <div class="cards-grid" id="productsGrid"></div>
-    <p id="productsEmpty" class="empty-results" hidden>No hay productos que coincidan con tu búsqueda.</p>
-
-    <!-- ===== Formulario de pedido (envío por Formspree) ===== -->
-    <section id="orderSection" class="order-section" aria-labelledby="orderHeading">
-      <h3 id="orderHeading" tabindex="-1">Haz tu pedido</h3>
-      <p class="order-intro">Elige el producto y sus opciones, déjanos tus datos y te contactamos para confirmar disponibilidad, precio final y envío.</p>
-
-      <!-- Endpoint de Formspree configurado (form id "xjgddzjd"). Para cambiarlo,
-           edita el valor de «action» por tu nuevo https://formspree.io/f/XXXXXXXX. -->
-      <form id="orderForm" class="order-form" method="POST" action="https://formspree.io/f/xjgddzjd" novalidate>
-        <!-- Anti-spam (honeypot): invisible para personas, lo rellenan los bots -->
-        <input type="text" name="_gotcha" class="visually-hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <input type="hidden" name="_subject" value="Nuevo pedido — GameCast Tienda">
-
-        <div class="order-grid">
-          <div class="field">
-            <label for="ord-product">Producto</label>
-            <select id="ord-product" name="Producto" class="select" required></select>
-          </div>
-
-          <!-- Selectores de variante (tamaño, acabado, color…) inyectados por store.js -->
-          <div id="ord-variants" class="order-variants"></div>
-
-          <div class="field">
-            <label for="ord-qty">Cantidad</label>
-            <input id="ord-qty" name="Cantidad" type="number" min="1" step="1" value="1" class="input" inputmode="numeric" required>
-          </div>
-          <div class="field">
-            <label for="ord-name">Tu nombre</label>
-            <input id="ord-name" name="Nombre" type="text" class="input" autocomplete="name" required>
-          </div>
-          <div class="field">
-            <label for="ord-email">Email</label>
-            <input id="ord-email" name="Email" type="email" class="input" autocomplete="email" required>
-          </div>
-          <div class="field">
-            <label for="ord-phone">Teléfono / WhatsApp <span class="field-opt">(opcional)</span></label>
-            <input id="ord-phone" name="Teléfono" type="tel" class="input" autocomplete="tel">
-          </div>
-          <div class="field field--full">
-            <label for="ord-notes">Notas <span class="field-opt">(color, dedicatoria, dudas…)</span></label>
-            <textarea id="ord-notes" name="Notas" class="input" rows="3"></textarea>
-          </div>
-        </div>
-
-        <!-- Precio estimado en vivo: lo calcula store.js (base + variantes × cantidad)
-             y copia su texto al input oculto "Precio estimado" que viaja a Formspree. -->
-        <div class="order-total-row">
-          <span class="order-total-label">Precio estimado:</span>
-          <span id="orderTotal" class="order-total" aria-live="polite">—</span>
-          <span class="order-total-note">orientativo · confirmamos el precio final y el envío al contactarte</span>
-        </div>
-        <input type="hidden" id="ord-price" name="Precio estimado">
-
-        <div class="order-actions">
-          <button type="submit" id="orderSubmit" class="btn btn-primary">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"></path></svg>
-            <span id="orderSubmitLabel">Enviar pedido</span>
-          </button>
-        </div>
-        <p id="orderStatus" class="order-status" role="status" aria-live="polite" hidden></p>
-      </form>
-    </section>
-  </section>
+  <!-- (Tienda retirada del recomendador — ahora vive en la portada: ../#catalogo) -->
 
   <!-- ================= CREADORES DE CONTENIDO ================= -->
   <section id="creators" aria-labelledby="creatorsHeading" hidden>
@@ -349,9 +261,7 @@
 <script src="catalog.js" defer></script>
 <script src="app.js" defer></script>
 <script src="ai.js" defer></script>
-<!-- Tienda: products.js (datos del catálogo) debe cargarse ANTES que store.js -->
-<script src="products.js" defer></script>
-<script src="store.js" defer></script>
+<!-- Tienda retirada del recomendador (la tienda vive en la portada ../#catalogo); ya no se cargan products.js ni store.js aquí -->
 <!-- creators.js deshabilitado junto con la sección "Creadores de contenido" (2026-10-15); descomentar para reactivar -->
 <!-- <script src="creators.js" defer></script> -->
 <script src="privacy.js" defer></script>

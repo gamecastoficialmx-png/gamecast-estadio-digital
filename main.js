@@ -184,29 +184,6 @@
 })();
 
 /* =============================================
-   BUDGET BARS — animar al entrar en viewport
-   ============================================= */
-(function () {
-  const fills = document.querySelectorAll('.budget-fill');
-  if (!fills.length || !('IntersectionObserver' in window)) return;
-
-  const obs = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      if (e.isIntersecting) {
-        e.target.style.width = e.target.dataset.width;
-        obs.unobserve(e.target);
-      }
-    });
-  }, { threshold: 0.3 });
-
-  fills.forEach(function (el) {
-    el.dataset.width = el.style.width;
-    el.style.width   = '0';
-    obs.observe(el);
-  });
-})();
-
-/* =============================================
    SCROLL REVEAL
    ============================================= */
 (function () {
@@ -266,7 +243,7 @@
       heroSub:   'Game Cast Estadio Digital es una comunidad independiente dedicada a videojuegos, deportes electrónicos y cultura gamer. Explora nuestro catálogo de impresión 3D y nuestro recomendador de juegos.',
       heroCta1: 'Ver catálogo', heroCta2: 'Contáctanos',
       stat1: 'Contenido gratuito', stat2: 'Sin plataformas cerradas', stat3: 'Sin publicidad invasiva',
-      navDonar: 'Donar', navTrans: 'Transparencia', navCat: 'Catálogo', navCont: 'Contacto', navCta: 'Ver catálogo',
+      navCat: 'Catálogo', navCont: 'Contacto', navCta: 'Ver catálogo',
       hamburger: 'Abrir menú',
       about1t: 'Podcast & streams',
       about1d: 'Episodios semanales sobre los últimos lanzamientos, torneos y cultura gamer.',
@@ -274,26 +251,7 @@
       about2d: 'Análisis en vivo de competencias de esports regionales e internacionales.',
       about3t: 'Comunidad real',
       about3d: 'Discord activo, eventos colaborativos y espacio para jugadores de todos los niveles.',
-      donateH:   '¿A dónde va tu donación?',
-      donateSub: 'Tu donación llega directamente a nosotros. Sin comisiones de plataforma ni intermediarios opacos.',
-      kofiDesc:   'Donación única sin registro obligatorio. Ideal para apoyar rápidamente. <strong>Sin comisión de plataforma</strong>; solo aplica la tarifa de PayPal.',
-      kofiF:      ['✔ Sin registro del donante', '✔ Pago con tarjeta o PayPal', '✔ Donación única o mensual', '✔ Fácil y rápido'],
-      kofiBtn:    'Donar con Ko-fi',
-      paypalDesc: 'La forma más directa de donar. Sin plataforma intermediaria, el dinero llega directo a nuestro PayPal.',
-      paypalF:    ['✔ Sin intermediarios', '✔ Pago con tarjeta o saldo PayPal', '✔ Seguro y confiable', '✔ Donación en cualquier monto'],
-      paypalBtn:  'Donar por PayPal',
-      transH:     'Transparencia total',
-      transIntro: 'Creemos que quien dona merece saber exactamente a dónde va su dinero. Por eso usamos plataformas establecidas y publicamos regularmente cómo se invierten los fondos.',
-      transItems: [
-        { title: 'Donación directa',       desc: 'Ko-fi y PayPal transfieren el dinero directamente a nuestra cuenta, sin intermediarios adicionales.' },
-        { title: 'Gastos públicos',        desc: 'Publicamos mensualmente un resumen de en qué se usan los fondos en nuestro Discord y redes sociales.' },
-        { title: 'Sin comisiones ocultas', desc: 'Ko-fi no cobra comisión de plataforma. Solo aplica la tarifa estándar de procesamiento de PayPal.' },
-      ],
-      transBudgetTitle:  '¿Para qué se usa el dinero?',
-      transBudgetLabels: ['Infraestructura (hosting, streaming)', 'Equipo (micrófonos, software)', 'Eventos y torneos comunitarios'],
-      transBudgetNote:   'Actualizado mensualmente. Consulta el detalle en nuestro Discord →',
-      platformBadge:     'Recomendado',
-      paypalSoonNote:    '⚙️ Enlace en configuración · disponible pronto',
+      /* (textos de donación/transparencia retirados — la portada es el catálogo) */
       contactH:   '¿Tienes preguntas?',
       contactSub: 'Escríbenos sobre productos y pedidos, patrocinios, colaboraciones o simplemente para saludar.',
       formSubtitle: 'Respondemos en menos de 48 horas',
@@ -322,7 +280,7 @@
       heroSub:   'Game Cast Estadio Digital is an independent community dedicated to video games, esports and gaming culture. Explore our 3D-printing catalog and our game recommender.',
       heroCta1: 'See catalog', heroCta2: 'Contact us',
       stat1: 'Free content', stat2: 'No closed platforms', stat3: 'No invasive ads',
-      navDonar: 'Donate', navTrans: 'Transparency', navCat: 'Catalog', navCont: 'Contact', navCta: 'See catalog',
+      navCat: 'Catalog', navCont: 'Contact', navCta: 'See catalog',
       hamburger: 'Open menu',
       about1t: 'Podcast & streams',
       about1d: 'Weekly episodes about the latest releases, tournaments and gaming culture.',
@@ -330,26 +288,7 @@
       about2d: 'Live analysis of regional and international esports competitions.',
       about3t: 'Real community',
       about3d: 'Active Discord, collaborative events and space for players of all levels.',
-      donateH:   'Where does your donation go?',
-      donateSub: 'Your donation goes directly to us. No platform fees or shady middlemen.',
-      kofiDesc:   'One-time donation, no registration required. Perfect for quick support. <strong>No platform fee</strong>; only PayPal\'s standard rate applies.',
-      kofiF:      ['✔ No donor registration', '✔ Pay by card or PayPal', '✔ One-time or monthly donation', '✔ Easy and fast'],
-      kofiBtn:    'Donate with Ko-fi',
-      paypalDesc: 'The most direct way to donate. No middleman platform — the money goes straight to our PayPal.',
-      paypalF:    ['✔ No intermediaries', '✔ Pay by card or PayPal balance', '✔ Safe and reliable', '✔ Any amount you choose'],
-      paypalBtn:  'Donate via PayPal',
-      transH:     'Full transparency',
-      transIntro: 'We believe that donors deserve to know exactly where their money goes. That\'s why we use established platforms and regularly share how the raised funds are used.',
-      transItems: [
-        { title: 'Direct donation', desc: 'Ko-fi and PayPal transfer the money directly to our account, with no additional intermediaries.' },
-        { title: 'Public expenses', desc: 'We publish a monthly summary of how the funds are used on our Discord and social media.' },
-        { title: 'No hidden fees',  desc: 'Ko-fi charges no platform commission. Only PayPal\'s standard processing rate applies.' },
-      ],
-      transBudgetTitle:  'What is the money used for?',
-      transBudgetLabels: ['Infrastructure (hosting, streaming)', 'Equipment (microphones, software)', 'Community events and tournaments'],
-      transBudgetNote:   'Updated monthly. Check the details on our Discord →',
-      platformBadge:     'Recommended',
-      paypalSoonNote:    '⚙️ Link being set up · available soon',
+      /* (donation/transparency strings removed — the landing is the catalog) */
       contactH:   'Got questions?',
       contactSub: 'Write to us about products and orders, sponsorships, collaborations or just to say hi.',
       formSubtitle: 'We respond within 48 hours',
@@ -419,8 +358,6 @@
     if (hbg) hbg.setAttribute('aria-label', t.hamburger);
     document.querySelectorAll('.nav-links a, .mobile-nav-link').forEach(function (a) {
       var h = a.getAttribute('href');
-      if (h === '#donar')         txt(a, t.navDonar);
-      if (h === '#transparencia') txt(a, t.navTrans);
       if (h === '#catalogo')      txt(a, t.navCat);
       if (h === '#contacto')      txt(a, t.navCont);
     });
@@ -434,40 +371,7 @@
       txt(ac[i].querySelector('p'),  d[1]);
     });
 
-    /* donate heading + badge + paypal note */
-    var donHead = document.querySelector('#donar .section-head');
-    if (donHead) { txt(donHead.querySelector('h2'), t.donateH); txt(donHead.querySelector('p'), t.donateSub); }
-    txt(document.getElementById('platform-badge-featured'), t.platformBadge);
-    txt(document.getElementById('platform-soon-note'), t.paypalSoonNote);
-
-    /* platform cards */
-    var cards = document.querySelectorAll('.platform-card');
-    var cardData = [
-      { desc: t.kofiDesc,   features: t.kofiF,   btn: t.kofiBtn },
-      { desc: t.paypalDesc, features: t.paypalF, btn: t.paypalBtn },
-    ];
-    cards.forEach(function (card, i) {
-      var d = cardData[i]; if (!d) return;
-      htm(card.querySelector('.platform-desc'), d.desc);
-      card.querySelectorAll('.platform-features li').forEach(function (li, j) {
-        if (d.features[j]) li.textContent = d.features[j];
-      });
-      txt(card.querySelector('.platform-btn'), d.btn);
-    });
-
-    /* transparency */
-    txt(document.querySelector('#transparencia .transparency-text h2'), t.transH);
-    txt(document.querySelector('#transparencia .transparency-text > p'), t.transIntro);
-    document.querySelectorAll('.transparency-list li').forEach(function (li, i) {
-      var td = t.transItems[i]; if (!td) return;
-      txt(li.querySelector('strong'), td.title);
-      txt(li.querySelector('p'),      td.desc);
-    });
-    txt(document.querySelector('.transparency-card h4'), t.transBudgetTitle);
-    document.querySelectorAll('.budget-label > span:first-child').forEach(function (s, i) {
-      if (t.transBudgetLabels[i]) s.textContent = t.transBudgetLabels[i];
-    });
-    txt(document.querySelector('.budget-note'), t.transBudgetNote);
+    /* (bloques de donación/transparencia retirados de applyLang: ya no existen esos elementos) */
 
     /* contact */
     txt(document.querySelector('#contacto .contact-info h2'), t.contactH);

@@ -63,8 +63,8 @@
       </h1>
       <p class="hero-sub">
         Game Cast Estadio Digital es una comunidad independiente dedicada a videojuegos,
-        deportes electrónicos y cultura gamer. Tu apoyo mantiene el contenido vivo,
-        libre y accesible para todos.
+        deportes electrónicos y cultura gamer. Explora nuestro catálogo de impresión 3D
+        y nuestro recomendador de juegos.
       </p>
       <div class="hero-actions">
         <a href="#catalogo" class="btn btn-primary">Ver catálogo</a>
@@ -118,73 +118,72 @@
         <h2>Catálogo · Impresión 3D</h2>
         <p>Figuras, llaveros y decoración gaming impresos en 3D por encargo. Precios orientativos; confirmamos el precio final y el envío al contactarte.</p>
       </div>
-      <div class="showcase-grid">
-
-        <a class="showcase-card" href="gamecast/#tienda">
-          <div class="showcase-media">
-            <img src="gamecast/productos/hollow-knight-the-knight.jpg" alt="The Knight — Hollow Knight" loading="lazy" decoding="async" />
-            <span class="showcase-cat">Figura</span>
-          </div>
-          <div class="showcase-body">
-            <h3>The Knight — Hollow Knight</h3>
-            <p class="showcase-franchise">Hollow Knight</p>
-            <p class="showcase-price">desde <strong>$406.00 MXN</strong></p>
-          </div>
-        </a>
-
-        <a class="showcase-card" href="gamecast/#tienda">
-          <div class="showcase-media">
-            <img src="gamecast/productos/aku-aku-crash.jpg" alt="Máscara Aku Aku — Crash Bandicoot" loading="lazy" decoding="async" />
-            <span class="showcase-cat">Figura</span>
-          </div>
-          <div class="showcase-body">
-            <h3>Máscara Aku Aku — Crash Bandicoot</h3>
-            <p class="showcase-franchise">Crash Bandicoot</p>
-            <p class="showcase-price">desde <strong>$406.00 MXN</strong></p>
-          </div>
-        </a>
-
-        <a class="showcase-card" href="gamecast/#tienda">
-          <div class="showcase-media">
-            <img src="gamecast/productos/playstation-simbolos.jpg" alt="Símbolos PlayStation — Set decorativo" loading="lazy" decoding="async" />
-            <span class="showcase-cat">Soporte</span>
-          </div>
-          <div class="showcase-body">
-            <h3>Símbolos PlayStation — Set decorativo</h3>
-            <p class="showcase-franchise">PlayStation</p>
-            <p class="showcase-price">desde <strong>$406.00 MXN</strong></p>
-          </div>
-        </a>
-
-        <a class="showcase-card" href="gamecast/#tienda">
-          <div class="showcase-media">
-            <img src="gamecast/productos/pokemon-llavero.webp" alt="Llavero Pokéball — Pokémon" loading="lazy" decoding="async" />
-            <span class="showcase-cat">Llavero</span>
-          </div>
-          <div class="showcase-body">
-            <h3>Llavero Pokéball — Pokémon</h3>
-            <p class="showcase-franchise">Pokémon</p>
-            <p class="showcase-price">desde <strong>$174.00 MXN</strong></p>
-          </div>
-        </a>
-
-        <a class="showcase-card" href="gamecast/#tienda">
-          <div class="showcase-media">
-            <img src="gamecast/productos/one-piece-fruta-del-diablo.webp" alt="Fruta del Diablo Gomu Gomu — One Piece" loading="lazy" decoding="async" />
-            <span class="showcase-cat">Figura</span>
-          </div>
-          <div class="showcase-body">
-            <h3>Fruta del Diablo Gomu Gomu — One Piece</h3>
-            <p class="showcase-franchise">One Piece</p>
-            <p class="showcase-price">desde <strong>$406.00 MXN</strong></p>
-          </div>
-        </a>
-
+      <!-- Catálogo (tarjetas) — lo renderiza catalog.js desde gamecast/products.js -->
+      <div class="showcase-grid" id="catalogGrid" aria-live="polite">
+        <noscript>
+          <p class="showcase-note">Activa JavaScript para ver el catálogo y hacer tu pedido, o escríbenos en la sección de <a href="#contacto">contacto</a>.</p>
+        </noscript>
       </div>
-      <div class="showcase-cta">
-        <a href="gamecast/#tienda" class="btn btn-primary">Ver catálogo completo y pedir</a>
-        <p class="showcase-note">Elige tamaño y acabado, y haz tu pedido en la tienda.</p>
-      </div>
+
+      <!-- Pedido en línea (sin salir de la página) — envío por Formspree -->
+      <section id="pedido" class="catalog-order" aria-labelledby="catalogOrderHeading">
+        <h3 id="catalogOrderHeading" tabindex="-1">Haz tu pedido</h3>
+        <p class="catalog-order-intro">Elige el producto y sus opciones; te contactamos para confirmar disponibilidad, precio final y envío. <strong>Precios orientativos.</strong></p>
+
+        <form id="cat-order-form" class="catalog-order-form" method="POST" action="https://formspree.io/f/xjgddzjd" novalidate>
+          <!-- Anti-spam (honeypot): invisible para personas, lo rellenan los bots -->
+          <input type="text" name="_gotcha" class="cat-hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <input type="hidden" name="_subject" value="Nuevo pedido — Catálogo 3D (portada)" />
+
+          <div class="catalog-order-grid">
+            <div class="cat-field">
+              <label for="cat-ord-product">Producto</label>
+              <select id="cat-ord-product" name="Producto" class="cat-select" required></select>
+            </div>
+
+            <!-- Variantes (tamaño, acabado, color…) inyectadas por catalog.js -->
+            <div id="cat-ord-variants" class="cat-variants"></div>
+
+            <div class="cat-field">
+              <label for="cat-ord-qty">Cantidad</label>
+              <input id="cat-ord-qty" name="Cantidad" type="number" min="1" step="1" value="1" class="cat-input" inputmode="numeric" required />
+            </div>
+            <div class="cat-field">
+              <label for="cat-ord-name">Tu nombre</label>
+              <input id="cat-ord-name" name="Nombre" type="text" class="cat-input" autocomplete="name" required />
+            </div>
+            <div class="cat-field">
+              <label for="cat-ord-email">Email</label>
+              <input id="cat-ord-email" name="Email" type="email" class="cat-input" autocomplete="email" required />
+            </div>
+            <div class="cat-field">
+              <label for="cat-ord-phone">Teléfono / WhatsApp <span class="cat-opt">(opcional)</span></label>
+              <input id="cat-ord-phone" name="Teléfono" type="tel" class="cat-input" autocomplete="tel" />
+            </div>
+            <div class="cat-field cat-field--full">
+              <label for="cat-ord-notes">Notas <span class="cat-opt">(color, dedicatoria, dudas…)</span></label>
+              <textarea id="cat-ord-notes" name="Notas" class="cat-input" rows="3"></textarea>
+            </div>
+          </div>
+
+          <!-- Precio estimado en vivo: lo calcula catalog.js (base + variantes × cantidad)
+               y copia su texto al input oculto "Precio estimado" que viaja a Formspree. -->
+          <div class="cat-total-row">
+            <span class="cat-total-label">Precio estimado:</span>
+            <span id="cat-order-total" class="cat-total" aria-live="polite">—</span>
+            <span class="cat-total-note">orientativo · confirmamos el precio final y el envío al contactarte</span>
+          </div>
+          <input type="hidden" id="cat-ord-price" name="Precio estimado" />
+
+          <div class="cat-actions">
+            <button type="submit" id="cat-order-submit" class="btn btn-primary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"></path></svg>
+              <span id="cat-order-submit-label">Enviar pedido</span>
+            </button>
+          </div>
+          <p id="cat-order-status" class="cat-order-status" role="status" aria-live="polite" hidden></p>
+        </form>
+      </section>
     </div>
   </section>
 
@@ -193,7 +192,7 @@
     <div class="container contact-inner">
       <div class="contact-info">
         <h2>¿Tienes preguntas?</h2>
-        <p>Escríbenos sobre donaciones, patrocinios, colaboraciones o simplemente para saludar.</p>
+        <p>Escríbenos sobre productos, pedidos, patrocinios, colaboraciones o simplemente para saludar.</p>
         <div class="contact-items">
           <div class="contact-item">
             <span class="contact-icon-tiktok">
@@ -340,7 +339,7 @@
         <div class="footer-col">
           <h5>Tienda</h5>
           <a href="#catalogo">Catálogo</a>
-          <a href="gamecast/#tienda">Tienda 3D</a>
+          <a href="#pedido">Hacer un pedido</a>
         </div>
         <div class="footer-col">
           <h5>Comunidad</h5>
@@ -377,5 +376,8 @@
   </button>
 
   <script src="main.js"></script>
+  <!-- Catálogo de la tienda 3D (datos) + render e-commerce en la portada -->
+  <script src="gamecast/products.js"></script>
+  <script src="catalog.js"></script>
 </body>
 </html>

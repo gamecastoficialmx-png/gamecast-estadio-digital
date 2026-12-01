@@ -2125,3 +2125,127 @@ body.high-contrast .scroll-progress {
   font-size:.85rem;
   color:var(--text-muted);
 }
+
+/* ============================
+   CATÁLOGO EN LÍNEA (portada)
+   Tarjetas enriquecidas + formulario de pedido (catalog.js)
+   ============================ */
+.showcase-desc{
+  font-size:.82rem;
+  line-height:1.45;
+  color:var(--text-on-dark-muted);
+  margin:0 0 .9rem;
+}
+.showcase-foot{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:.6rem;
+  margin-top:auto;
+}
+.showcase-order{
+  flex:0 0 auto;
+  padding:.5rem .95rem;
+  font-size:.85rem;
+}
+
+/* ---- Formulario de pedido ---- */
+.catalog-order{
+  margin-top:2.4rem;
+  background:var(--bg-card);
+  border:1px solid var(--border-dark);
+  border-radius:var(--r-lg);
+  padding:1.6rem 1.5rem 1.4rem;
+}
+.catalog-order > h3{
+  font-family:var(--font);
+  font-size:1.4rem;
+  margin:0 0 .3rem;
+  color:var(--text-on-dark);
+  outline:none;
+}
+.catalog-order-intro{
+  margin:0 0 1.3rem;
+  font-size:.92rem;
+  color:var(--text-on-dark-muted);
+}
+.catalog-order-grid{
+  display:grid;
+  grid-template-columns:repeat(2, minmax(0, 1fr));
+  gap:1rem 1.1rem;
+}
+.cat-field{ display:flex; flex-direction:column; gap:.35rem; min-width:0; }
+.cat-field--full{ grid-column:1 / -1; }
+.cat-field label{
+  font-size:.82rem;
+  font-weight:600;
+  font-family:var(--font);
+  color:var(--text-on-dark);
+}
+.cat-opt{ font-weight:400; color:var(--text-on-dark-muted); }
+.cat-input,
+.cat-select{
+  width:100%;
+  font-family:var(--font-body);
+  font-size:.95rem;
+  color:var(--text-on-dark);
+  background:var(--bg-card-alt);
+  border:1px solid var(--border-dark);
+  border-radius:var(--r-sm);
+  padding:.6rem .7rem;
+  transition:border-color .15s ease, box-shadow .15s ease;
+}
+.cat-input:focus,
+.cat-select:focus{
+  outline:none;
+  border-color:var(--cyan);
+  box-shadow:0 0 0 3px var(--cyan-glow);
+}
+textarea.cat-input{ resize:vertical; min-height:72px; }
+/* El bloque de variantes ocupa toda la fila y reparte sus selects en rejilla */
+.cat-variants{
+  grid-column:1 / -1;
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(150px, 1fr));
+  gap:1rem 1.1rem;
+}
+.cat-hp{ position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
+
+.cat-total-row{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  gap:.5rem;
+  margin:1.3rem 0 1rem;
+  padding-top:1.1rem;
+  border-top:1px solid var(--border-dark);
+}
+.cat-total-label{ font-family:var(--font); font-weight:600; color:var(--text-on-dark); }
+.cat-total{
+  font-family:var(--font);
+  font-size:1.35rem;
+  font-weight:700;
+  color:var(--cyan);
+}
+.cat-total-note{
+  flex-basis:100%;
+  font-size:.78rem;
+  color:var(--text-on-dark-muted);
+}
+.cat-actions{ display:flex; }
+.cat-order-status{
+  margin:1rem 0 0;
+  padding:.75rem .9rem;
+  border-radius:var(--r-sm);
+  font-size:.9rem;
+  border:1px solid var(--border-dark);
+  color:var(--text-on-dark);
+}
+.cat-order-status.is-ok{   border-color:#1f9d57; background:rgba(31,157,87,.14); }
+.cat-order-status.is-err{  border-color:#e5484d; background:rgba(229,72,77,.14); }
+.cat-order-status.is-warn{ border-color:#d9a21b; background:rgba(217,162,27,.14); }
+
+@media (max-width:560px){
+  .catalog-order-grid{ grid-template-columns:1fr; }
+  .showcase-foot{ flex-direction:column; align-items:flex-start; }
+}
