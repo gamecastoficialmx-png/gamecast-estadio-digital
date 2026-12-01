@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=3" />
 </head>
 <body>
 
@@ -121,69 +121,16 @@
       <!-- Catálogo (tarjetas) — lo renderiza catalog.js desde gamecast/products.js -->
       <div class="showcase-grid" id="catalogGrid" aria-live="polite">
         <noscript>
-          <p class="showcase-note">Activa JavaScript para ver el catálogo y hacer tu pedido, o escríbenos en la sección de <a href="#contacto">contacto</a>.</p>
+          <p class="showcase-note">Activa JavaScript para ver el catálogo, o escríbenos en la sección de <a href="#contacto">contacto</a>.</p>
         </noscript>
       </div>
 
-      <!-- Pedido en línea (sin salir de la página) — envío por Formspree -->
-      <section id="pedido" class="catalog-order" aria-labelledby="catalogOrderHeading">
-        <h3 id="catalogOrderHeading" tabindex="-1">Haz tu pedido</h3>
-        <p class="catalog-order-intro">Elige el producto y sus opciones; te contactamos para confirmar disponibilidad, precio final y envío. <strong>Precios orientativos.</strong></p>
-
-        <form id="cat-order-form" class="catalog-order-form" method="POST" action="https://formspree.io/f/xjgddzjd" novalidate>
-          <!-- Anti-spam (honeypot): invisible para personas, lo rellenan los bots -->
-          <input type="text" name="_gotcha" class="cat-hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
-          <input type="hidden" name="_subject" value="Nuevo pedido — Catálogo 3D (portada)" />
-
-          <div class="catalog-order-grid">
-            <div class="cat-field">
-              <label for="cat-ord-product">Producto</label>
-              <select id="cat-ord-product" name="Producto" class="cat-select" required></select>
-            </div>
-
-            <!-- Variantes (tamaño, acabado, color…) inyectadas por catalog.js -->
-            <div id="cat-ord-variants" class="cat-variants"></div>
-
-            <div class="cat-field">
-              <label for="cat-ord-qty">Cantidad</label>
-              <input id="cat-ord-qty" name="Cantidad" type="number" min="1" step="1" value="1" class="cat-input" inputmode="numeric" required />
-            </div>
-            <div class="cat-field">
-              <label for="cat-ord-name">Tu nombre</label>
-              <input id="cat-ord-name" name="Nombre" type="text" class="cat-input" autocomplete="name" required />
-            </div>
-            <div class="cat-field">
-              <label for="cat-ord-email">Email</label>
-              <input id="cat-ord-email" name="Email" type="email" class="cat-input" autocomplete="email" required />
-            </div>
-            <div class="cat-field">
-              <label for="cat-ord-phone">Teléfono / WhatsApp <span class="cat-opt">(opcional)</span></label>
-              <input id="cat-ord-phone" name="Teléfono" type="tel" class="cat-input" autocomplete="tel" />
-            </div>
-            <div class="cat-field cat-field--full">
-              <label for="cat-ord-notes">Notas <span class="cat-opt">(color, dedicatoria, dudas…)</span></label>
-              <textarea id="cat-ord-notes" name="Notas" class="cat-input" rows="3"></textarea>
-            </div>
-          </div>
-
-          <!-- Precio estimado en vivo: lo calcula catalog.js (base + variantes × cantidad)
-               y copia su texto al input oculto "Precio estimado" que viaja a Formspree. -->
-          <div class="cat-total-row">
-            <span class="cat-total-label">Precio estimado:</span>
-            <span id="cat-order-total" class="cat-total" aria-live="polite">—</span>
-            <span class="cat-total-note">orientativo · confirmamos el precio final y el envío al contactarte</span>
-          </div>
-          <input type="hidden" id="cat-ord-price" name="Precio estimado" />
-
-          <div class="cat-actions">
-            <button type="submit" id="cat-order-submit" class="btn btn-primary">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"></path></svg>
-              <span id="cat-order-submit-label">Enviar pedido</span>
-            </button>
-          </div>
-          <p id="cat-order-status" class="cat-order-status" role="status" aria-live="polite" hidden></p>
-        </form>
-      </section>
+      <!-- Sin pedido/pago en línea: el interés se canaliza al formulario de contacto -->
+      <div class="catalog-cta">
+        <h3>¿Estás interesado?</h3>
+        <p>Pulsa <strong>«Me interesa»</strong> en cualquier producto o escríbenos directamente: te confirmamos disponibilidad, precio final y envío por nuestro formulario de contacto.</p>
+        <a href="#contacto" class="btn btn-primary">Contáctanos por el formulario</a>
+      </div>
     </div>
   </section>
 
@@ -339,7 +286,7 @@
         <div class="footer-col">
           <h5>Tienda</h5>
           <a href="#catalogo">Catálogo</a>
-          <a href="#pedido">Hacer un pedido</a>
+          <a href="#contacto">Contáctanos</a>
         </div>
         <div class="footer-col">
           <h5>Comunidad</h5>
@@ -375,9 +322,9 @@
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
   </button>
 
-  <script src="main.js"></script>
-  <!-- Catálogo de la tienda 3D (datos) + render e-commerce en la portada -->
-  <script src="gamecast/products.js"></script>
-  <script src="catalog.js"></script>
+  <script src="main.js?v=3"></script>
+  <!-- Catálogo de la tienda 3D (datos) + escaparate en la portada -->
+  <script src="gamecast/products.js?v=3"></script>
+  <script src="catalog.js?v=3"></script>
 </body>
 </html>
