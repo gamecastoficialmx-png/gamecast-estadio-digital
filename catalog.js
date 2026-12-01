@@ -7,8 +7,10 @@
    · Lee los productos de window.GAMECAST_PRODUCTS
      (gamecast/products.js; debe cargarse ANTES que este script).
    · Renderiza las tarjetas en #catalogGrid.
-   · "Me interesa" lleva al formulario de contacto con el producto
-     ya escrito en el mensaje.
+   · "Ver" abre un visor con el producto COMPLETO (imagen sin
+     recortar, descripción entera, opciones y precio).
+   · "Me interesa" lleva al formulario de contacto con el
+     producto ya escrito en el mensaje.
 
    Nota: las imágenes de products.js son relativas a gamecast/
    (p. ej. "productos/x.jpg"), así que aquí se antepone "gamecast/".
@@ -32,8 +34,8 @@
     if (!isFinite(v)) return '';
     return '$' + v.toFixed(2) + ' MXN';
   }
-  // Una opción puede ser texto o {label, add}; solo necesitamos saber si
-  // el producto tiene variantes que suben el precio (para mostrar "Desde").
+  // Una opción puede ser texto ("Negro") o {label, add} (MXN sumados al base).
+  function optLabel(o) { return (o && typeof o === 'object') ? o.label : o; }
   function optAdd(o) { return (o && typeof o === 'object' && isFinite(o.add)) ? Number(o.add) : 0; }
   function hasPricedVariants(p) {
     return (p.variants || []).some(function (v) {
@@ -55,9 +57,14 @@
     var eyebrow = hasPricedVariants(p) ? 'Desde' : 'Precio';
     return (
       '<article class="showcase-card" data-card-id="' + esc(p.id) + '">' +
-        '<div class="showcase-media">' + img +
+        '<button type="button" class="showcase-media showcase-view" data-view-id="' + esc(p.id) + '" aria-label="Ver ' + esc(p.name) + ' en detalle">' +
+          img +
           '<span class="showcase-cat" data-cat="' + esc(p.category) + '">' + esc(p.category) + '</span>' +
-        '</div>' +
+          '<span class="showcase-view-hint" aria-hidden="true">' +
+            '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.3-4.3"></path></svg>' +
+            'Ver' +
+          '</span>' +
+        '</button>' +
         '<div class="showcase-body">' +
           '<p class="showcase-franchise">' + esc(p.franchise) + '</p>' +
           '<h3>' + esc(p.name) + '</h3>' +
@@ -67,10 +74,10 @@
               '<span class="showcase-price-eyebrow">' + eyebrow + '</span>' +
               '<strong>' + esc(formatPrice(p.price)) + '</strong>' +
             '</p>' +
-            '<a class="btn btn-primary showcase-order" href="#contacto" data-order-id="' + esc(p.id) + '" aria-label="Me interesa: ' + esc(p.name) + '">' +
-              'Me interesa' +
-              '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>' +
-            '</a>' +
+            '<div class="showcase-actions">' +
+              '<button type="button" class="btn btn-ghost showcase-view" data-view-id="' + esc(p.id) + '">Ver</button>' +
+              '<a class="btn btn-primary showcase-order" href="#contacto" data-order-id="' + esc(p.id) + '" aria-label="Me interesa: ' + esc(p.name) + '">Me interesa</a>' +
+            '</div>' +
           '</div>' +
         '</div>' +
       '</article>'
@@ -100,9 +107,123 @@
     cards.forEach(function (el) { obs.observe(el); });
   }
 
+  /* ---------- Visor del producto completo (modal accesible) ---------- */
+
+  var modal = null, lastFocus = null;
+
+  function variantsHTML(p) {
+    if (!p.variants || !p.variants.length) return '';
+    var groups = p.variants.map(function (v) {
+      var opts = (v.options || []).map(function (o) {
+        var add = optAdd(o);
+        return '<li class="pm-opt">' + esc(optLabel(o)) +
+               (add > 0 ? ' <span class="pm-add">+' + esc(formatPrice(add)) + '</span>' : '') +
+               '</li>';
+      }).join('');
+      return '<div class="pm-variant"><span class="pm-variant-label">' + esc(v.label) + '</span>' +
+             '<ul class="pm-variant-opts">' + opts + '</ul></div>';
+    }).join('');
+    return '<div class="pm-variants"><p class="pm-variants-head">Opciones disponibles</p>' + groups + '</div>';
+  }
+
+  function buildModal() {
+    var el = document.createElement('div');
+    el.className = 'pm-overlay';
+    el.id = 'productModal';
+    el.hidden = true;
+    el.innerHTML =
+      '<div class="pm-dialog" role="dialog" aria-modal="true" aria-labelledby="pm-title" tabindex="-1">' +
+        '<button type="button" class="pm-close" data-pm-close aria-label="Cerrar">' +
+          '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"></path></svg>' +
+        '</button>' +
+        '<div class="pm-media"><img id="pm-img" alt="" /></div>' +
+        '<div class="pm-body">' +
+          '<span class="pm-cat" id="pm-cat"></span>' +
+          '<p class="pm-franchise" id="pm-franchise"></p>' +
+          '<h3 class="pm-title" id="pm-title" tabindex="-1"></h3>' +
+          '<p class="pm-desc" id="pm-desc"></p>' +
+          '<div id="pm-variants"></div>' +
+          '<div class="pm-foot">' +
+            '<p class="pm-price"><span class="pm-price-eyebrow" id="pm-price-eyebrow">Precio</span><strong id="pm-price"></strong></p>' +
+            '<a class="btn btn-primary" id="pm-order" href="#contacto">Me interesa</a>' +
+          '</div>' +
+          '<p class="pm-note">Precios orientativos · confirmamos el precio final y el envío al contactarte.</p>' +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(el);
+
+    // Cerrar: botón, click en el fondo, o Escape.
+    el.addEventListener('click', function (e) {
+      if (e.target === el || (e.target.closest && e.target.closest('[data-pm-close]'))) closeModal();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (el.hidden) return;
+      if (e.key === 'Escape') { closeModal(); return; }
+      if (e.key === 'Tab') trapFocus(el, e);
+    });
+
+    // "Me interesa" dentro del visor: prellena contacto, cierra y salta (href).
+    el.querySelector('#pm-order').addEventListener('click', function () {
+      var id = el.getAttribute('data-product-id');
+      prefillContact(byId[id]);
+      closeModal(true);
+      var name = $('name');
+      if (name && name.focus) window.setTimeout(function () { name.focus(); }, 420);
+    });
+
+    return el;
+  }
+
+  // Atrapa el foco dentro del diálogo mientras está abierto.
+  function trapFocus(el, e) {
+    var f = el.querySelectorAll('button, a[href], [tabindex]:not([tabindex="-1"])');
+    f = Array.prototype.filter.call(f, function (n) { return n.offsetParent !== null || n === document.activeElement; });
+    if (!f.length) return;
+    var first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
+
+  function openModal(p) {
+    if (!p) return;
+    if (!modal) modal = buildModal();
+    modal.setAttribute('data-product-id', p.id);
+
+    var src = imgSrc(p);
+    var img = modal.querySelector('#pm-img');
+    if (src) { img.src = src; img.alt = p.name; img.style.display = ''; }
+    else { img.removeAttribute('src'); img.style.display = 'none'; }
+
+    var cat = modal.querySelector('#pm-cat');
+    cat.textContent = p.category;
+    cat.setAttribute('data-cat', p.category);
+    modal.querySelector('#pm-franchise').textContent = p.franchise;
+    modal.querySelector('#pm-title').textContent = p.name;
+    modal.querySelector('#pm-desc').textContent = p.description || p.short || '';
+    modal.querySelector('#pm-variants').innerHTML = variantsHTML(p);
+    modal.querySelector('#pm-price-eyebrow').textContent = hasPricedVariants(p) ? 'Desde' : 'Precio';
+    modal.querySelector('#pm-price').textContent = formatPrice(p.price);
+    modal.querySelector('#pm-order').setAttribute('aria-label', 'Me interesa: ' + p.name);
+
+    lastFocus = document.activeElement;
+    modal.hidden = false;
+    document.body.classList.add('pm-open');
+    // Enfoca el diálogo tras pintar (evita saltos de scroll).
+    window.requestAnimationFrame(function () {
+      var dlg = modal.querySelector('.pm-dialog');
+      if (dlg && dlg.focus) dlg.focus();
+    });
+  }
+
+  function closeModal(keepFocus) {
+    if (!modal || modal.hidden) return;
+    modal.hidden = true;
+    document.body.classList.remove('pm-open');
+    if (!keepFocus && lastFocus && lastFocus.focus) lastFocus.focus();
+    lastFocus = null;
+  }
+
   /* ---------- Puente al formulario de contacto ---------- */
-  // Al pulsar "Me interesa" prellenamos el formulario de contacto con el
-  // producto y el usuario salta a él (href="#contacto"). Sin pedido/pago.
   function prefillContact(p) {
     if (!p) return;
     var subject = $('subject');
@@ -114,7 +235,6 @@
     var message = $('message');
     if (message && !message.value.trim()) {
       message.value = 'Hola, me interesa: ' + p.name + ' (' + p.franchise + '). ¿Me pueden dar precio, disponibilidad y envío? ¡Gracias!';
-      // Refresca el contador de caracteres del formulario de contacto, si existe.
       try { message.dispatchEvent(new Event('input', { bubbles: true })); } catch (_) {}
     }
   }
@@ -124,13 +244,16 @@
     if (!grid) return; // esta página no tiene catálogo
     renderGrid();
 
-    // "Me interesa" (delegación): prellena el contacto y, tras el salto, enfoca el nombre.
     grid.addEventListener('click', function (e) {
-      var btn = e.target.closest ? e.target.closest('.showcase-order') : null;
-      if (!btn) return;
-      prefillContact(byId[btn.getAttribute('data-order-id')]);
-      var name = $('name');
-      if (name && name.focus) window.setTimeout(function () { name.focus(); }, 420);
+      if (!e.target.closest) return;
+      var view = e.target.closest('.showcase-view');
+      if (view) { e.preventDefault(); openModal(byId[view.getAttribute('data-view-id')]); return; }
+      var order = e.target.closest('.showcase-order');
+      if (order) {
+        prefillContact(byId[order.getAttribute('data-order-id')]);
+        var name = $('name');
+        if (name && name.focus) window.setTimeout(function () { name.focus(); }, 420);
+      }
     });
   }
 
